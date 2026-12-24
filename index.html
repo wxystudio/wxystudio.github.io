@@ -8,32 +8,29 @@
     <link rel="stylesheet" href="./index_files/jemdoc.css" type="text/css">
     <style>
         :root {
-            --black: #202326;
-            --red: #9f3f3f;
-            --blue: #315f86;
-            --green: #477458;
-            --brown: #795746;
-            --muted: #596166;
-            --soft: #f5f6f5;
-            --line: #d2d5d4;
+            --heading: #527bbd;
+            --blue: #2471a3;
+            --red: #d63a3a;
+            --line: #aaa;
         }
         body {
-            color: var(--black);
+            color: #000;
             font-family: Arial, "Microsoft YaHei", "Noto Sans", sans-serif;
         }
         a { color: var(--blue); text-decoration: none; }
-        a:hover { color: var(--red); }
+        a:hover { color: var(--red); border-bottom: none; text-decoration: underline; text-underline-offset: 3px; }
+        a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
         a.btn {
             display: inline-block;
             margin: 4px 3px 0 0;
-            padding: 1px 5px;
+            padding: 0 4px;
             border-radius: 2px;
-            background: var(--green);
+            background: var(--red);
             color: #fff;
             font-size: 12px;
             line-height: 1.5;
         }
-        a.btn:hover { background: var(--red); color: #fff; }
+        a.btn:hover, a.btn:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 1px; }
         p, li { line-height: 1.5; }
         .bold { font-weight: bold; }
         .italic { font-style: italic; }
@@ -43,54 +40,39 @@
             z-index: 10;
             margin: -10px -50px 20px;
             padding: 10px 16px;
-            border-bottom: 1px solid var(--line);
-            background: var(--soft);
+            border-bottom: 1px solid #ddd;
+            background: #fff;
             text-align: center;
         }
         .topnav a {
             display: inline-block;
             margin: 0 9px;
-            color: var(--black);
             font-size: 14px;
             font-weight: 600;
             line-height: 2;
         }
-        .topnav a:hover { color: var(--red); }
-        h1, h2, h3 { font-weight: 700; }
-        h1 { color: var(--black); }
-        h2 { color: var(--blue); }
-        h2 {
-            position: relative;
-            scroll-margin-top: 60px;
-            border-bottom-color: var(--line);
-        }
-        h2::after {
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            width: 48px;
-            border-bottom: 3px solid var(--green);
-            content: "";
-        }
-        h3 { color: var(--brown); }
-        hr { border: 0; border-top: 1px solid var(--line); }
+        h1, h2, h3, .profile-role { color: var(--heading); font-weight: 700; }
+        h2 { scroll-margin-top: 60px; border-bottom-color: var(--line); }
+        hr { border: 0; border-top: 1px solid #ddd; }
         .profile-table { width: 100%; }
         .profile-table td { vertical-align: middle; }
-        .profile-photo { width: 200px; }
+        .profile-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
+        .profile-links a:any-link { color: var(--blue); }
+        .profile-photo { width: 200px; max-width: 100%; }
         .entry { margin: 0 0 18px 16px; }
         .entry-title { margin-bottom: 2px; }
-        .entry-detail { margin: 0; color: var(--muted); }
+        .entry-detail { margin: 0; }
         .publication { margin: 0 16px 24px; }
         .publication p { margin-bottom: 3px; }
-        .publication-title { font-weight: bold; }
-        .publication .italic { color: var(--muted); }
-        .publication a.btn { background: var(--blue); }
-        .publication a.btn:hover { background: var(--red); }
+        .publication-title a:not(:hover) { color: inherit; }
         .compact-list li { margin-top: 8px; }
         @media only screen and (max-width: 700px) {
             body { padding-left: 20px; padding-right: 20px; }
             .topnav { margin-left: -20px; margin-right: -20px; overflow-x: auto; white-space: nowrap; }
-            .profile-table, .profile-table tbody, .profile-table tr, .profile-table td { display: block; width: 100%; }
+            .profile-table, .profile-table tbody, .profile-table tr, .profile-table td { display: block; width: 100%; box-sizing: border-box; }
+            .profile-table td { padding-inline: 0; }
+            h1 span { display: inline-block; }
+            .profile-links { gap: 4px 10px; font-size: 14px; }
             .profile-photo { margin: 12px auto 0; }
             .profile-image-cell { text-align: center; }
             .entry, .publication { margin-left: 0; margin-right: 0; }
@@ -117,16 +99,16 @@
                     Xiaoyu Wang
                     <span style="font-size: 0.6em; font-weight: normal;">(pronounced "shaw yoo")</span>
                 </h1>
-                Ph.D. Student in Biological Systems Engineering
+                <span class="profile-role">Ph.D. Student in Biological Systems Engineering</span>
                 <p>
                     University of Wisconsin&ndash;Madison<br>
                     Email: <a href="mailto:xwang2696@wisc.edu">xwang2696@wisc.edu</a>
                 </p>
                 <hr>
-                <p>
-                    <a href="https://scholar.google.com/citations?user=Emze7GAAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>&nbsp;&nbsp;&nbsp;
-                    <a href="https://github.com/wxystudio">GitHub</a>&nbsp;&nbsp;&nbsp;
-                    <a href="https://www.linkedin.com/in/xiaoyu-wang-62b636147/">LinkedIn</a>&nbsp;&nbsp;&nbsp;
+                <p class="profile-links">
+                    <a href="https://scholar.google.com/citations?user=Emze7GAAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>
+                    <a href="https://github.com/wxystudio">GitHub</a>
+                    <a href="https://www.linkedin.com/in/xiaoyu-wang-62b636147/">LinkedIn</a>
                     <a href="./files/resume.pdf">Resume</a>
                 </p>
                 <hr>
